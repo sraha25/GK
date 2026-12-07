@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Portal — Google Drive Book</title>
+    <title>Quiz Portal — GK &amp; English</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
@@ -24,9 +24,9 @@
             --card-bg: #ffffff;
             --option-hover: #f9fafb;
             --option-selected: #eff6ff;
+            --passage-bg: #f8fafc;
         }
 
-        /* NIGHT MODE OVERRIDES */
         body.dark-mode {
             --bg-gray: #111827;
             --text-dark: #f3f4f6;
@@ -37,19 +37,20 @@
             --primary-light: #1e3a8a;
             --option-hover: #374151;
             --option-selected: #1e3a8a;
+            --passage-bg: #111827;
         }
 
         * { box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             margin: 0;
             background-color: var(--bg-gray);
             color: var(--text-dark);
             height: 100vh;
             height: 100dvh;
             overflow: hidden;
-            transition: background-color 0.3s, color 0.3s;
+            transition: background-color 0.25s, color 0.25s;
         }
 
         .hidden { display: none !important; }
@@ -58,8 +59,9 @@
             padding: 10px 18px;
             border: none;
             border-radius: 8px;
-            font-weight: 500;
+            font-weight: 600;
             font-family: inherit;
+            font-size: 0.9rem;
             cursor: pointer;
             transition: all 0.2s;
             display: inline-flex;
@@ -67,8 +69,8 @@
             justify-content: center;
             gap: 6px;
         }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        /* === NIGHT MODE BUTTON === */
         .night-toggle {
             background: var(--card-bg);
             border: 1px solid var(--border);
@@ -77,6 +79,7 @@
             border-radius: 20px;
             cursor: pointer;
             font-size: 0.85rem;
+            font-family: inherit;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -92,7 +95,7 @@
             z-index: 100;
         }
 
-        /* === START SCREEN === */
+        /* === START / HOME SCREEN === */
         #start-screen {
             height: 100%;
             display: flex;
@@ -110,13 +113,13 @@
             border-radius: 16px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
             width: 100%;
-            max-width: 520px;
+            max-width: 560px;
             border: 1px solid var(--border);
-            margin: auto 0;
+            margin: auto;
         }
 
         .brand-title {
-            font-size: 1.8rem;
+            font-size: 1.75rem;
             font-weight: 800;
             color: var(--primary);
             margin-bottom: 6px;
@@ -124,54 +127,129 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
+            text-align: center;
         }
 
         .subtitle {
             color: var(--text-light);
             font-size: 0.9rem;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             text-align: center;
             line-height: 1.5;
         }
 
-        /* DRIVE CONNECTION BAR */
-        .drive-config-box {
+        /* === 2-BUTTON CATEGORY CHOOSER === */
+        .category-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .category-btn {
+            background: var(--bg-gray);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 26px 16px;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .category-btn:hover {
+            border-color: var(--primary);
+            background: var(--option-selected);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.25);
+        }
+        .category-icon {
+            font-size: 2.3rem;
+            line-height: 1;
+        }
+        .category-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+        .category-desc {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        /* === FOLDER VIEW TOP BAR === */
+        .browser-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            gap: 10px;
+        }
+
+        .settings-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 18px;
+            padding: 12px 14px;
             background: var(--bg-gray);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 12px 14px;
-            margin-bottom: 16px;
+            font-size: 0.9rem;
         }
 
-        .drive-config-header {
+        .setting-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .duration-input {
+            width: 72px;
+            padding: 6px 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-dark);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-family: inherit;
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 0.86rem;
+            color: var(--text-dark);
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-light);
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            flex-wrap: wrap;
         }
 
-        .status-pill {
-            font-size: 0.78rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .status-pill.connected {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success);
-        }
-        .status-pill.disconnected {
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--warning);
-        }
-
-        .config-actions {
+        .section-actions {
             display: flex;
-            gap: 6px;
+            align-items: center;
+            gap: 8px;
         }
 
         .btn-xs {
@@ -183,39 +261,10 @@
             color: var(--text-dark);
             cursor: pointer;
             font-family: inherit;
-            font-weight: 500;
+            font-weight: 600;
+            transition: all 0.15s;
         }
-        .btn-xs:hover { background: var(--option-hover); border-color: var(--primary); }
-
-        .url-input-row {
-            display: flex;
-            gap: 8px;
-            margin-top: 10px;
-        }
-        .url-input {
-            flex: 1;
-            min-width: 0;
-            padding: 8px 10px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text-dark);
-            font-size: 0.82rem;
-            font-family: inherit;
-        }
-
-        /* FOLDER DROPDOWN LIST */
-        .section-label {
-            font-size: 0.82rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-light);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+        .btn-xs:hover { background: var(--option-hover); border-color: var(--primary); color: var(--primary); }
 
         .folder-list {
             display: flex;
@@ -231,9 +280,7 @@
             background: var(--card-bg);
             transition: border-color 0.2s;
         }
-        .folder-item.open {
-            border-color: var(--primary);
-        }
+        .folder-item.open { border-color: var(--primary); }
 
         .folder-trigger {
             width: 100%;
@@ -242,7 +289,7 @@
             border: none;
             padding: 13px 15px;
             font-family: inherit;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             font-weight: 600;
             display: flex;
             align-items: center;
@@ -257,24 +304,18 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            min-width: 0;
         }
 
         .chevron {
             transition: transform 0.2s;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-light);
+            flex-shrink: 0;
         }
         .folder-item.open > .folder-trigger .chevron {
             transform: rotate(180deg);
             color: var(--primary);
-        }
-        .folder-files .folder-item {
-            background: var(--card-bg);
-            border-radius: 8px;
-        }
-        .folder-files .folder-trigger {
-            padding: 10px 12px;
-            font-size: 0.9rem;
         }
 
         .folder-files {
@@ -285,9 +326,10 @@
             flex-direction: column;
             gap: 6px;
         }
-        .folder-item.open .folder-files {
-            display: flex;
-        }
+        .folder-item.open > .folder-files { display: flex; }
+
+        .folder-files .folder-item { border-radius: 8px; }
+        .folder-files .folder-trigger { padding: 10px 12px; font-size: 0.9rem; }
 
         .file-btn {
             width: 100%;
@@ -302,6 +344,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             cursor: pointer;
             text-align: left;
             transition: all 0.15s;
@@ -330,84 +373,13 @@
         }
 
         .folder-empty {
-            padding: 10px 12px;
+            padding: 12px;
             font-size: 0.84rem;
             color: var(--text-light);
             text-align: center;
+            line-height: 1.5;
         }
 
-        .duration-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 16px;
-            font-size: 0.95rem;
-            color: var(--text-dark);
-        }
-        .duration-input {
-            width: 80px;
-            padding: 7px;
-            text-align: center;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text-dark);
-            border-radius: 6px;
-            font-size: 0.95rem;
-        }
-
-        /* LOCAL FILE FALLBACK */
-        .fallback-toggle {
-            text-align: center;
-            margin-top: 6px;
-        }
-        .fallback-link {
-            background: none;
-            border: none;
-            color: var(--text-light);
-            font-size: 0.82rem;
-            cursor: pointer;
-            text-decoration: underline;
-            font-family: inherit;
-        }
-        .fallback-box {
-            margin-top: 12px;
-            padding: 14px;
-            border: 1.5px dashed var(--border);
-            border-radius: 10px;
-            text-align: center;
-        }
-        input[type="file"] {
-            font-size: 0.85rem;
-            width: 100%;
-            color: var(--text-dark);
-            margin-bottom: 10px;
-        }
-        input[type="file"]::file-selector-button {
-            border: 1px solid var(--border);
-            padding: 5px 10px;
-            border-radius: 4px;
-            background-color: var(--bg-gray);
-            color: var(--text-dark);
-            cursor: pointer;
-            margin-right: 10px;
-        }
-
-        .btn-start-exam {
-            width: 100%;
-            background-color: var(--primary);
-            color: white;
-            font-size: 0.95rem;
-            font-weight: 600;
-            padding: 10px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        .btn-start-exam:hover { background-color: var(--primary-dark); }
-        .btn-start-exam:disabled { background-color: #93c5fd; cursor: not-allowed; }
-
-        /* LOADING & TOAST */
         .loading-banner {
             display: flex;
             align-items: center;
@@ -422,75 +394,21 @@
             margin-bottom: 14px;
         }
 
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #1f2937;
-            color: #ffffff;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            font-weight: 500;
-            z-index: 9999;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-            max-width: 90vw;
-            text-align: center;
-        }
-        .toast.error { background: #dc2626; }
-        .toast.success { background: #059669; }
-
-        /* MODAL */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.55);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 1000;
-        }
-        .modal-card {
-            background: var(--card-bg);
-            color: var(--text-dark);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            max-width: 560px;
-            width: 100%;
-            max-height: 88vh;
-            overflow-y: auto;
-            padding: 22px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-        }
-        .modal-header {
+        .local-upload-bar {
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
-        .modal-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
-        .code-block {
-            background: #0f172a;
-            color: #e2e8f0;
-            padding: 12px;
-            border-radius: 8px;
-            font-family: monospace;
-            font-size: 0.76rem;
-            line-height: 1.45;
-            overflow-x: auto;
-            white-space: pre;
-            margin: 10px 0;
-        }
-        .setup-steps {
-            font-size: 0.86rem;
-            line-height: 1.55;
-            padding-left: 18px;
-            margin: 8px 0 12px;
+        .local-upload-hint {
+            font-size: 0.8rem;
+            color: var(--text-light);
         }
 
-        /* QUIZ INTERFACE */
+        /* === QUIZ INTERFACE === */
         #quiz-interface {
             height: 100%;
             display: flex;
@@ -519,13 +437,13 @@
         .header-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-shrink: 0;
         }
 
         .brand {
             font-weight: 700;
-            font-size: 1.05rem;
+            font-size: 1rem;
             color: var(--primary);
             overflow: hidden;
             text-overflow: ellipsis;
@@ -537,10 +455,10 @@
             color: #991b1b;
             padding: 6px 12px;
             border-radius: 20px;
-            font-weight: 600;
+            font-weight: 700;
             font-family: monospace;
-            font-size: 1.05rem;
-            min-width: 70px;
+            font-size: 1rem;
+            min-width: 68px;
             text-align: center;
         }
 
@@ -556,64 +474,234 @@
             display: flex;
             flex-direction: column;
             background: var(--card-bg);
-            padding: 0;
             overflow: hidden;
         }
+
         .q-scroll-content {
             flex: 1;
-            padding: 36px 40px 20px;
+            padding: 28px 36px 24px;
             overflow-y: auto;
         }
-        .q-header {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 18px;
-            color: var(--text-dark);
+
+        .q-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
             border-bottom: 1px solid var(--border);
             padding-bottom: 12px;
+            margin-bottom: 16px;
         }
-        .q-text { font-size: 1rem; line-height: 1.6; margin-bottom: 22px; color: var(--text-dark); }
 
-        .options-grid { display: flex; flex-direction: column; gap: 12px; }
+        .q-header {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .q-type-badge {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .directions-box {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: var(--text-dark);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .passage-box {
+            background: var(--passage-bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            font-size: 0.94rem;
+            line-height: 1.7;
+            color: var(--text-dark);
+        }
+        .passage-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .active-blank {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0 7px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.88em;
+        }
+        .blank-pill {
+            display: inline-block;
+            border-bottom: 2px solid var(--primary);
+            padding: 0 10px;
+            margin: 0 2px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .q-text {
+            font-size: 1.04rem;
+            line-height: 1.65;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        .q-underline {
+            text-decoration: underline;
+            text-decoration-color: var(--primary);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+            font-weight: 700;
+        }
+
+        .jumble-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+            background: var(--passage-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+        }
+        .jumble-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.96rem;
+            line-height: 1.5;
+        }
+        .jumble-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            height: 24px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .jumble-tag.anchor {
+            background: var(--text-dark);
+            color: var(--card-bg);
+        }
+
+        table.match-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            font-size: 0.94rem;
+        }
+        table.match-table th, table.match-table td {
+            border: 1px solid var(--border);
+            padding: 9px 12px;
+            text-align: left;
+        }
+        table.match-table th {
+            background: var(--bg-gray);
+            font-weight: 700;
+        }
+
+        .options-grid { display: flex; flex-direction: column; gap: 11px; }
         .option-label {
             display: flex;
             align-items: flex-start;
-            padding: 14px 15px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
+            padding: 13px 15px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.15s;
             color: var(--text-dark);
+            font-size: 0.96rem;
+            line-height: 1.45;
         }
         .option-label:hover { background: var(--option-hover); border-color: var(--primary); }
-        .option-label input { margin-top: 4px; margin-right: 12px; }
+        .option-label input { margin-top: 4px; margin-right: 12px; flex-shrink: 0; }
         .option-label.selected {
             background: var(--option-selected);
             border-color: var(--primary);
             box-shadow: 0 0 0 1px var(--primary);
         }
 
+        .review-verdict {
+            margin-top: 18px;
+            font-weight: 700;
+            padding: 12px 14px;
+            background: var(--bg-gray);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            color: var(--text-dark);
+            font-size: 0.94rem;
+        }
+
+        .solution-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            background: var(--primary-light);
+            border-radius: 10px;
+            border: 1px solid var(--primary);
+            color: var(--text-dark);
+        }
+        .solution-title {
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+        }
+        .solution-body {
+            line-height: 1.6;
+            font-size: 0.93rem;
+        }
+
         .q-footer {
-            height: 70px;
+            height: 68px;
             border-top: 1px solid var(--border);
             background: var(--card-bg);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 40px;
+            padding: 0 36px;
             flex-shrink: 0;
             z-index: 10;
         }
 
         .footer-group { display: flex; gap: 10px; }
         .btn-outline { background: var(--card-bg); border: 1px solid var(--border); color: var(--text-dark); }
+        .btn-outline:hover:not(:disabled) { background: var(--option-hover); }
         .btn-review { background: var(--review); color: white; }
         .btn-primary-nav { background: var(--primary); color: white; }
+        .btn-primary-nav:hover:not(:disabled) { background: var(--primary-dark); }
         .btn-success { background: var(--success); color: white; }
         .btn-danger { background: var(--danger); color: white; }
 
         .sidebar {
-            width: 320px;
+            width: 300px;
             background: var(--card-bg);
             border-left: 1px solid var(--border);
             display: flex;
@@ -621,29 +709,33 @@
             flex-shrink: 0;
         }
         .sidebar-header {
-            padding: 15px;
+            padding: 12px 15px;
             border-bottom: 1px solid var(--border);
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 0.92rem;
             background: var(--bg-gray);
             color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
         .legend {
-            padding: 15px;
+            padding: 12px 15px;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            font-size: 0.8rem;
+            gap: 8px;
+            font-size: 0.78rem;
             border-bottom: 1px solid var(--border);
             color: var(--text-dark);
         }
-        .legend-item { display: flex; align-items: center; gap: 5px; }
-        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
 
         .palette-grid {
-            padding: 15px;
+            padding: 14px;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
+            gap: 8px;
             overflow-y: auto;
             align-content: start;
             flex: 1;
@@ -653,20 +745,21 @@
             aspect-ratio: 1;
             border: 1px solid var(--border);
             background: var(--card-bg);
-            border-radius: 4px;
+            border-radius: 6px;
             font-weight: 600;
+            font-size: 0.85rem;
             cursor: pointer;
             color: var(--text-light);
-            min-height: 40px;
+            min-height: 38px;
         }
         .p-btn.answered { background: var(--success); color: white; border: none; }
         .p-btn.not-answered { background: var(--danger); color: white; border: none; }
         .p-btn.review { background: var(--review); color: white; border: none; }
-        .p-btn.current { border: 2px solid var(--primary); box-shadow: 0 0 5px rgba(37, 99, 235, 0.3); }
+        .p-btn.current { border: 2px solid var(--primary); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25); }
         .p-btn.wrong-ans { background: var(--danger) !important; color: white !important; border: none; }
         .p-btn.correct-ans { background: var(--success) !important; color: white !important; border: none; }
 
-        /* RESULT SCREEN */
+        /* === RESULT SCREEN === */
         #result-screen {
             display: flex;
             flex-direction: column;
@@ -675,23 +768,23 @@
             height: 100%;
             background: var(--bg-gray);
             overflow-y: auto;
-            padding: 20px 0;
+            padding: 20px 14px;
         }
         .score-card {
             background: var(--card-bg);
-            padding: 30px;
+            padding: 28px;
             border-radius: 16px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             text-align: center;
-            width: 90%;
+            width: 100%;
             max-width: 500px;
             margin: auto;
             border: 1px solid var(--border);
             color: var(--text-dark);
         }
         .score-circle {
-            width: 130px;
-            height: 130px;
+            width: 126px;
+            height: 126px;
             background: var(--primary);
             color: white;
             border-radius: 50%;
@@ -699,25 +792,25 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            margin: 0 auto 20px auto;
+            margin: 0 auto 18px;
         }
-        .score-big { font-size: 2.2rem; font-weight: 700; }
-        .score-label { font-size: 0.8rem; text-transform: uppercase; margin-top: 5px; }
+        .score-big { font-size: 2rem; font-weight: 800; }
+        .score-label { font-size: 0.78rem; text-transform: uppercase; margin-top: 3px; opacity: 0.9; }
 
         .chart-container {
             position: relative;
-            height: 200px;
+            height: 190px;
             width: 100%;
             display: flex;
             justify-content: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
             gap: 10px;
-            margin: 20px 0;
+            margin: 18px 0;
             text-align: center;
         }
         .stat-box { padding: 10px; background: var(--bg-gray); border-radius: 8px; border: 1px solid var(--border); }
@@ -726,55 +819,135 @@
         .text-green { color: var(--success); }
         .text-red { color: var(--danger); }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; color: var(--text-dark); }
-        th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
-        th { background: var(--bg-gray); }
+        /* === MODAL & TOAST === */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+        .modal-card {
+            background: var(--card-bg);
+            color: var(--text-dark);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            max-width: 390px;
+            width: 100%;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+        .modal-title { font-size: 1.08rem; font-weight: 700; margin: 0 0 10px; }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2937;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            z-index: 9999;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            max-width: 90vw;
+            text-align: center;
+        }
+        .toast.error { background: #dc2626; }
+        .toast.success { background: #059669; }
 
         @media (max-width: 768px) {
+            .category-grid { grid-template-columns: 1fr; }
+            header { padding: 0 12px; }
             .exam-container { flex-direction: column; }
             .sidebar {
                 width: 100%;
                 height: auto;
-                max-height: 150px;
+                max-height: 120px;
                 order: -1;
                 border-left: none;
                 border-bottom: 1px solid var(--border);
-                flex-shrink: 0;
             }
-            .palette-grid { display: flex; overflow-x: auto; height: 80px; padding: 15px; }
-            .p-btn { flex: 0 0 45px; height: 45px; margin-right: 5px; }
+            .palette-grid { display: flex; overflow-x: auto; padding: 10px 12px; gap: 6px; }
+            .p-btn { flex: 0 0 40px; height: 40px; min-height: 40px; }
             .legend { display: none; }
-            .q-scroll-content { padding: 15px; }
-            .q-footer { height: 60px; padding: 5px 10px; gap: 5px; flex-wrap: nowrap; }
-            .footer-group { gap: 5px; flex: 1; justify-content: center; }
-            .q-footer .btn { flex: 1; padding: 0 5px; font-size: 0.75rem; height: 40px; white-space: nowrap; }
+            .q-scroll-content { padding: 16px; }
+            .q-footer { height: 60px; padding: 6px 10px; gap: 6px; }
+            .footer-group { gap: 6px; flex: 1; justify-content: center; }
+            .q-footer .btn { flex: 1; padding: 0 6px; font-size: 0.78rem; height: 40px; white-space: nowrap; }
             .night-toggle span { display: none; }
         }
     </style>
 </head>
 <body>
 
+    <!-- START SCREEN (HOME CHOOSER + DRIVE BROWSER) -->
     <div id="start-screen">
-        <button id="night-toggle-start" class="night-toggle toggle-start">
+        <button type="button" id="night-toggle-start" class="night-toggle toggle-start">
             🌙 <span>Night Mode</span>
         </button>
 
-        <div class="start-card">
-            <div class="brand-title">🎓 Book Quiz Portal</div>
-            <div class="subtitle">Select a folder from Google Drive <strong>Book</strong>, pick a topic file, and start your quiz directly.</div>
-<div id="loading-banner" class="loading-banner hidden">Loading from Google Drive...</div>
+        <!-- STEP 1: CATEGORY CHOOSER (GK / ENGLISH) -->
+        <div id="home-chooser" class="start-card">
+            <div class="brand-title">🎓 Quiz Portal</div>
+            <div class="subtitle">Choose a section to fetch your quiz folders from Google Drive.</div>
 
-            <div class="duration-wrapper">
-                <label for="minutes">Duration (mins):</label>
-                <input type="number" id="minutes" class="duration-input" value="15" min="1">
+            <div class="category-grid">
+                <button type="button" id="choose-gk-btn" class="category-btn">
+                    <span class="category-icon">📚</span>
+                    <span class="category-name">GK</span>
+                </button>
+
+                <button type="button" id="choose-english-btn" class="category-btn">
+                    <span class="category-icon">📘</span>
+                    <span class="category-name">English</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 2: DRIVE FOLDER BROWSER -->
+        <div id="folder-browser" class="start-card hidden">
+            <div class="browser-top-row">
+                <button type="button" id="back-to-home-chooser-btn" class="btn-xs">← Home</button>
+            </div>
+
+            <div class="brand-title" id="browser-title">🎓 GK Quiz Portal</div>
+            <div class="subtitle" id="browser-subtitle">Select a folder from Google Drive, pick a topic file, and start your quiz.</div>
+
+            <div id="loading-banner" class="loading-banner hidden">Loading from Google Drive...</div>
+
+            <div class="settings-row">
+                <div class="setting-group">
+                    <label for="minutes">Duration (mins):</label>
+                    <input type="number" id="minutes" class="duration-input" value="15" min="1">
+                </div>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="negative-marking" checked>
+                    <span>Negative (-0.25)</span>
+                </label>
             </div>
 
             <div class="section-label">
-                <span>📂 Drive / Book Folders</span>
-                <span id="folder-count-label"></span>
+                <span id="section-path-label">📂 Drive / Book</span>
+                <div class="section-actions">
+                    <span id="folder-count-label"></span>
+                    <button type="button" id="refresh-drive-btn" class="btn-xs">↻ Refresh</button>
+                </div>
             </div>
 
             <div id="folder-list" class="folder-list"></div>
+
+            <div class="local-upload-bar">
+                <span class="local-upload-hint">Want to test a file before uploading to Drive?</span>
+                <button type="button" id="local-upload-btn" class="btn-xs">📄 Open Local .txt</button>
+                <input type="file" id="local-file-input" accept=".txt" class="hidden">
+            </div>
         </div>
     </div>
 
@@ -783,10 +956,11 @@
         <header>
             <div class="header-left">
                 <button type="button" id="back-home-btn" class="btn-xs">← Folders</button>
-                <div class="brand" id="quiz-title">GK Test Series</div>
+                <div class="brand" id="quiz-title">Quiz</div>
             </div>
             <div class="header-right">
-                <button id="night-toggle-quiz" class="night-toggle">
+                <button type="button" id="header-submit-btn" class="btn-xs" style="border-color:var(--success); color:var(--success);">Submit</button>
+                <button type="button" id="night-toggle-quiz" class="night-toggle">
                     🌙 <span>Night Mode</span>
                 </button>
                 <div class="timer-badge" id="time-left">00:00</div>
@@ -799,24 +973,27 @@
 
                 <div class="q-footer">
                     <div class="footer-group">
-                        <button id="prev-btn" class="btn btn-outline">Prev</button>
-                        <button id="mark-review-btn" class="btn btn-review">Review</button>
+                        <button type="button" id="prev-btn" class="btn btn-outline">Prev</button>
+                        <button type="button" id="mark-review-btn" class="btn btn-review">Review</button>
                     </div>
                     <div class="footer-group">
-                        <button id="next-btn" class="btn btn-primary-nav">Next</button>
-                        <button id="submit-btn" class="btn btn-success hidden">Submit</button>
-                        <button id="restart-footer-btn" class="btn btn-danger hidden">Reattempt Test</button>
+                        <button type="button" id="next-btn" class="btn btn-primary-nav">Next</button>
+                        <button type="button" id="submit-btn" class="btn btn-success hidden">Submit</button>
+                        <button type="button" id="restart-footer-btn" class="btn btn-danger hidden">Reattempt</button>
                     </div>
                 </div>
             </main>
 
             <aside class="sidebar">
-                <div class="sidebar-header">Question Palette</div>
+                <div class="sidebar-header">
+                    <span>Question Palette</span>
+                    <span id="palette-summary" style="font-size:0.78rem; color:var(--text-light);">0 / 0</span>
+                </div>
                 <div class="legend">
                     <div class="legend-item"><div class="dot" style="background:var(--success)"></div> Answered</div>
                     <div class="legend-item"><div class="dot" style="background:var(--danger)"></div> Skipped</div>
                     <div class="legend-item"><div class="dot" style="background:var(--review)"></div> Review</div>
-                    <div class="legend-item"><div class="dot" style="border:1px solid #ccc"></div> Not Visited</div>
+                    <div class="legend-item"><div class="dot" style="border:1px solid #9ca3af"></div> Not Visited</div>
                 </div>
                 <div class="palette-grid" id="palette-grid"></div>
             </aside>
@@ -828,7 +1005,7 @@
         <div class="score-card">
             <div class="score-circle">
                 <div class="score-big" id="final-score">0.00</div>
-                <div class="score-label">Score</div>
+                <div class="score-label" id="final-percent-label">0% Accuracy</div>
             </div>
 
             <div class="chart-container">
@@ -842,7 +1019,7 @@
                 </div>
                 <div class="stat-box">
                     <div class="stat-val text-red" id="res-wrong">0</div>
-                    <div class="stat-lbl">Wrong (-0.25)</div>
+                    <div class="stat-lbl" id="res-wrong-lbl">Wrong (-0.25)</div>
                 </div>
                 <div class="stat-box">
                     <div class="stat-val" id="res-skipped">0</div>
@@ -850,19 +1027,20 @@
                 </div>
             </div>
 
-            <h2 id="result-msg">Test Submitted!</h2>
-            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
-                <button id="review-answers-btn" class="btn btn-outline">Review Answers</button>
-                <button id="restart-btn" class="btn btn-primary-nav">Back to Folders</button>
+            <h2 id="result-msg" style="margin: 8px 0 4px;">Test Submitted!</h2>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px;">
+                <button type="button" id="review-answers-btn" class="btn btn-primary-nav">Review Answers &amp; Solutions</button>
+                <button type="button" id="reattempt-result-btn" class="btn btn-outline">Reattempt</button>
+                <button type="button" id="restart-btn" class="btn btn-outline">Back to Folders</button>
             </div>
         </div>
     </div>
 
     <!-- SUBMIT CONFIRMATION MODAL -->
     <div id="confirm-modal" class="modal-backdrop hidden">
-        <div class="modal-card" style="max-width: 380px; text-align: center;">
-            <h3 class="modal-title" style="margin-bottom: 10px;">Submit Test?</h3>
-            <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 20px;">
+        <div class="modal-card">
+            <h3 class="modal-title">Submit Test?</h3>
+            <p id="confirm-summary" style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 20px;">
                 Are you sure you want to finish and submit your answers?
             </p>
             <div style="display: flex; gap: 10px; justify-content: center;">
@@ -871,12 +1049,34 @@
             </div>
         </div>
     </div>
+
     <div id="toast" class="toast hidden"></div>
 
     <script>
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl85V6SGTMsDYIJ9mBzx1YihzQLD9VYJADsvr0azwEFIBRMzMXSpRU70VzGebEEu_l/exec";
+        const ENGLISH_FOLDER_ID = "1s1XTqccFux78KmsbSKuT7fE1Ss6PCx76";
 
-        let driveFolders = [];
+        const CATEGORY_CONFIG = {
+            gk: {
+                key: 'gk',
+                title: '📚 GK Quiz Portal',
+                subtitle: 'Select a subject folder from Google Drive Book and start your quiz.',
+                pathLabel: '📂 Drive / Book',
+                rootLabel: 'Book',
+                defaultMins: 15
+            },
+            english: {
+                key: 'english',
+                title: '📘 English Quiz Portal',
+                subtitle: 'Select a topic from Google Drive Book and start your quiz.',
+                pathLabel: '📂 Drive / ENGLISH',
+                rootLabel: 'ENGLISH',
+                defaultMins: 20
+            }
+        };
+
+        let activeCategory = null; // 'gk' | 'english'
+        const rootCache = { gk: null, english: null };
         const folderChildrenCache = {};
         const openFolderIds = new Set();
 
@@ -891,12 +1091,19 @@
 
         // DOM Elements
         const startScreen = document.getElementById('start-screen');
+        const homeChooser = document.getElementById('home-chooser');
+        const folderBrowser = document.getElementById('folder-browser');
+        const browserTitle = document.getElementById('browser-title');
+        const browserSubtitle = document.getElementById('browser-subtitle');
+        const sectionPathLabel = document.getElementById('section-path-label');
+
         const quizInterface = document.getElementById('quiz-interface');
         const resultScreen = document.getElementById('result-screen');
         const folderListEl = document.getElementById('folder-list');
         const folderCountLabel = document.getElementById('folder-count-label');
         const loadingBanner = document.getElementById('loading-banner');
         const quizTitleEl = document.getElementById('quiz-title');
+        const paletteSummaryEl = document.getElementById('palette-summary');
 
         const questionContent = document.getElementById('question-content');
         const paletteGrid = document.getElementById('palette-grid');
@@ -906,7 +1113,9 @@
         const prevBtn = document.getElementById('prev-btn');
         const markReviewBtn = document.getElementById('mark-review-btn');
         const submitBtn = document.getElementById('submit-btn');
+        const headerSubmitBtn = document.getElementById('header-submit-btn');
         const reviewAnswersBtn = document.getElementById('review-answers-btn');
+        const reattemptResultBtn = document.getElementById('reattempt-result-btn');
         const restartBtn = document.getElementById('restart-btn');
         const restartFooterBtn = document.getElementById('restart-footer-btn');
 
@@ -916,7 +1125,7 @@
             toast.className = 'toast' + (type ? ' ' + type : '');
             toast.classList.remove('hidden');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3800);
         }
 
         function setLoading(isLoading, text = 'Loading from Google Drive...') {
@@ -941,7 +1150,73 @@
         document.getElementById('night-toggle-start').addEventListener('click', toggleNightMode);
         document.getElementById('night-toggle-quiz').addEventListener('click', toggleNightMode);
 
-        // Drive API Fetch Helper
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatRichText(str) {
+            let safe = escapeHtml(str);
+            safe = safe.replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/gi, '<span class="q-underline">$1</span>');
+            safe = safe.replace(/\*\*([^*\n]+)\*\*/g, '<span class="q-underline">$1</span>');
+            safe = safe.replace(/__([^_\n]+)__/g, '<span class="q-underline">$1</span>');
+            safe = safe.replace(/_{3,}/g, '<span class="blank-pill">&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+            return safe;
+        }
+
+        function formatPassageText(passage, activeNum) {
+            let safe = escapeHtml(passage);
+            if (activeNum) {
+                const blankRegex = new RegExp(`(?:_+\\s*)?\\(\\s*${activeNum}\\s*\\)(?:\\s*_+)`, 'g');
+                const plainRegex = new RegExp(`\\(\\s*${activeNum}\\s*\\)`, 'g');
+                if (blankRegex.test(safe)) {
+                    safe = safe.replace(blankRegex, `<span class="active-blank">(${activeNum})</span>`);
+                } else {
+                    safe = safe.replace(plainRegex, `<span class="active-blank">(${activeNum})</span>`);
+                }
+            }
+            return safe.replace(/\n/g, '<br>');
+        }
+
+        // === CATEGORY NAVIGATION ===
+        function openCategory(catKey, forceRefresh = false) {
+            const cfg = CATEGORY_CONFIG[catKey];
+            if (!cfg) return;
+            activeCategory = catKey;
+
+            browserTitle.textContent = cfg.title;
+            browserSubtitle.textContent = cfg.subtitle;
+            sectionPathLabel.textContent = cfg.pathLabel;
+            document.getElementById('minutes').value = cfg.defaultMins;
+
+            homeChooser.classList.add('hidden');
+            folderBrowser.classList.remove('hidden');
+
+            if (!forceRefresh && rootCache[catKey]) {
+                renderRootItems(rootCache[catKey], cfg);
+                return;
+            }
+            fetchCategoryRoot(catKey, forceRefresh);
+        }
+
+        function showHomeChooser() {
+            folderBrowser.classList.add('hidden');
+            homeChooser.classList.remove('hidden');
+            setLoading(false);
+        }
+
+        document.getElementById('choose-gk-btn').addEventListener('click', () => openCategory('gk'));
+        document.getElementById('choose-english-btn').addEventListener('click', () => openCategory('english'));
+        document.getElementById('back-to-home-chooser-btn').addEventListener('click', showHomeChooser);
+        document.getElementById('refresh-drive-btn').addEventListener('click', () => {
+            if (activeCategory) openCategory(activeCategory, true);
+        });
+
+        // === GOOGLE DRIVE FETCHING ===
         async function callAppsScript(params) {
             const qs = new URLSearchParams(params).toString();
             const sep = APPS_SCRIPT_URL.includes('?') ? '&' : '?';
@@ -950,8 +1225,8 @@
             let data;
             try {
                 data = JSON.parse(rawText);
-            } catch (parseErr) {
-                throw new Error('Invalid response from Google Drive service.');
+            } catch (err) {
+                throw new Error('Could not parse response from Google Drive Apps Script.');
             }
             if (!data.ok) {
                 throw new Error(data.error || 'Error loading from Google Drive.');
@@ -959,31 +1234,66 @@
             return data;
         }
 
-        async function fetchFolders() {
-            setLoading(true, 'Loading folders from Drive "Book"...');
+        async function fetchCategoryRoot(catKey, forceRefresh = false) {
+            const cfg = CATEGORY_CONFIG[catKey];
+            if (forceRefresh) {
+                rootCache[catKey] = null;
+                Object.keys(folderChildrenCache).forEach(k => delete folderChildrenCache[k]);
+                openFolderIds.clear();
+            }
+
+            folderListEl.innerHTML = '';
+            folderCountLabel.textContent = '';
+            setLoading(true, `Loading Drive folder "${cfg.rootLabel}"...`);
+
             try {
-                const data = await callAppsScript({ action: 'listFolders' });
-                driveFolders = data.folders || [];
-                renderFolders();
+                let data;
+                if (catKey === 'gk') {
+                    data = await callAppsScript({ action: 'listFolders' });
+                } else {
+                    data = await callAppsScript({ action: 'listFiles', folderId: ENGLISH_FOLDER_ID });
+                }
+                const rootData = {
+                    folders: data.folders || [],
+                    files: data.files || []
+                };
+                rootCache[catKey] = rootData;
+                if (activeCategory === catKey) {
+                    renderRootItems(rootData, cfg);
+                }
             } catch (err) {
-                showToast(err.message, 'error');
-                folderListEl.innerHTML = `<div class="folder-empty" style="color:var(--danger);">${escapeHtml(err.message)}</div>`;
+                const friendly = err.message === 'Failed to fetch'
+                    ? 'Could not reach Google Drive right now. Click Refresh when online, or use Open Local .txt below.'
+                    : err.message;
+                showToast(friendly, 'error');
+                if (activeCategory === catKey) {
+                    folderListEl.innerHTML = `<div class="folder-empty" style="color:var(--danger);">${escapeHtml(friendly)}</div>`;
+                }
             } finally {
                 setLoading(false);
             }
         }
 
-        function renderFolders() {
+        function renderRootItems(rootData, cfg) {
             folderListEl.innerHTML = '';
-            folderCountLabel.textContent = driveFolders.length + (driveFolders.length === 1 ? ' subject' : ' subjects');
+            const fCount = rootData.folders.length;
+            const fileCount = rootData.files.length;
+            const parts = [];
+            if (fCount) parts.push(fCount + (fCount === 1 ? ' folder' : ' folders'));
+            if (fileCount) parts.push(fileCount + (fileCount === 1 ? ' file' : ' files'));
+            folderCountLabel.textContent = parts.join(' • ') || 'Empty';
 
-            if (driveFolders.length === 0) {
-                folderListEl.innerHTML = '<div class="folder-empty">No subfolders found inside "Book".</div>';
+            if (!fCount && !fileCount) {
+                folderListEl.innerHTML = `<div class="folder-empty">No folders or .txt files found inside "${escapeHtml(cfg.rootLabel)}".</div>`;
                 return;
             }
 
-            driveFolders.forEach(folder => {
+            rootData.folders.forEach(folder => {
                 folderListEl.appendChild(buildFolderNode(folder, folder.name));
+            });
+
+            rootData.files.forEach(file => {
+                folderListEl.appendChild(buildFileButton(cfg.rootLabel, file));
             });
         }
 
@@ -1006,7 +1316,6 @@
 
             const childrenWrap = document.createElement('div');
             childrenWrap.className = 'folder-files';
-            childrenWrap.id = 'files-' + folder.id;
 
             trigger.addEventListener('click', () => toggleFolderDropdown(folder, pathLabel, item, childrenWrap));
 
@@ -1014,9 +1323,24 @@
             item.appendChild(childrenWrap);
 
             if (isOpen && folderChildrenCache[folder.id]) {
-                renderFolderChildren(folder, pathLabel, folderChildrenCache[folder.id], childrenWrap);
+                renderFolderChildren(pathLabel, folderChildrenCache[folder.id], childrenWrap);
             }
             return item;
+        }
+
+        function buildFileButton(folderPath, file) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'file-btn';
+            btn.innerHTML = `
+                <span class="file-btn-left">
+                    <span>📄</span>
+                    <span class="file-name">${escapeHtml(file.name)}</span>
+                </span>
+                <span class="file-action-tag">Start Quiz →</span>
+            `;
+            btn.addEventListener('click', () => openDriveQuizFile(folderPath, file));
+            return btn;
         }
 
         async function toggleFolderDropdown(folder, pathLabel, itemEl, childrenWrap) {
@@ -1029,7 +1353,7 @@
             itemEl.classList.add('open');
 
             if (folderChildrenCache[folder.id]) {
-                renderFolderChildren(folder, pathLabel, folderChildrenCache[folder.id], childrenWrap);
+                renderFolderChildren(pathLabel, folderChildrenCache[folder.id], childrenWrap);
                 return;
             }
 
@@ -1040,16 +1364,14 @@
                     folders: data.folders || [],
                     files: data.files || []
                 };
-                renderFolderChildren(folder, pathLabel, folderChildrenCache[folder.id], childrenWrap);
+                renderFolderChildren(pathLabel, folderChildrenCache[folder.id], childrenWrap);
             } catch (err) {
                 childrenWrap.innerHTML = `<div class="folder-empty" style="color:var(--danger);">${escapeHtml(err.message)}</div>`;
             }
         }
 
-        function renderFolderChildren(folder, pathLabel, children, childrenWrap) {
-            if (!childrenWrap) return;
+        function renderFolderChildren(pathLabel, children, childrenWrap) {
             childrenWrap.innerHTML = '';
-
             const subFolders = children.folders || [];
             const files = children.files || [];
 
@@ -1061,20 +1383,8 @@
             subFolders.forEach(sub => {
                 childrenWrap.appendChild(buildFolderNode(sub, `${pathLabel} / ${sub.name}`));
             });
-
             files.forEach(file => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'file-btn';
-                btn.innerHTML = `
-                    <span class="file-btn-left">
-                        <span>📄</span>
-                        <span class="file-name">${escapeHtml(file.name)}</span>
-                    </span>
-                    <span class="file-action-tag">Start Quiz →</span>
-                `;
-                btn.addEventListener('click', () => openDriveQuizFile(pathLabel, file));
-                childrenWrap.appendChild(btn);
+                childrenWrap.appendChild(buildFileButton(pathLabel, file));
             });
         }
 
@@ -1082,14 +1392,7 @@
             setLoading(true, `Fetching "${file.name}" from Drive...`);
             try {
                 const data = await callAppsScript({ action: 'getFile', fileId: file.id });
-                parseQuestions(data.content || '');
-                if (quizData.length > 0) {
-                    const cleanName = file.name.replace(/\.txt$/i, '');
-                    quizTitleEl.textContent = `${folderName} — ${cleanName}`;
-                    initializeQuiz();
-                } else {
-                    showToast(`No questions found in "${file.name}".`, 'error');
-                }
+                loadRawQuizText(data.content || '', `${folderName} — ${file.name.replace(/\.txt$/i, '')}`);
             } catch (err) {
                 showToast(err.message, 'error');
             } finally {
@@ -1097,92 +1400,360 @@
             }
         }
 
+        // Local file upload fallback
+        document.getElementById('local-upload-btn').addEventListener('click', () => {
+            document.getElementById('local-file-input').click();
+        });
+        document.getElementById('local-file-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                loadRawQuizText(ev.target.result || '', file.name.replace(/\.txt$/i, ''));
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
 
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+        function loadRawQuizText(text, title) {
+            parseQuestions(text);
+            if (quizData.length > 0) {
+                quizTitleEl.textContent = title;
+                initializeQuiz();
+            } else {
+                showToast(`No questions detected in "${title}". Check the .txt format.`, 'error');
+            }
         }
 
-        function parseQuestions(text) {
+        // === UNIFIED GK + ENGLISH QUESTION PARSER ===
+        function splitInlineOptions(line) {
+            const trimmed = line.trim();
+            const parenLetters = trimmed.match(/\([a-e]\)/gi);
+            if (parenLetters && parenLetters.length >= 2 && /^\([a-e]\)/i.test(trimmed)) {
+                return trimmed.split(/\s*(?=\([a-e]\))/i).map(s => s.trim()).filter(Boolean);
+            }
+            const parenNums = trimmed.match(/\([1-5]\)/g);
+            if (parenNums && parenNums.length >= 2 && /^\([1-5]\)/.test(trimmed)) {
+                return trimmed.split(/\s*(?=\([1-5]\))/).map(s => s.trim()).filter(Boolean);
+            }
+            const bareLetters = trimmed.match(/(?:^|\s)[a-e]\)\s*/gi);
+            if (bareLetters && bareLetters.length >= 2 && /^[a-e]\)/i.test(trimmed)) {
+                return trimmed.split(/\s+(?=[a-e]\)\s*)/i).map(s => s.trim()).filter(Boolean);
+            }
+            return [trimmed];
+        }
+
+        function isOptionLine(line) {
+            return /^\([a-e]\)/i.test(line) ||
+                   /^[a-e]\)\s*/i.test(line) ||
+                   /^\([1-5]\)\s*/.test(line);
+        }
+
+        function normalizeOptionLabel(opt) {
+            const m1 = opt.match(/^([a-e])\)\s*(.*)$/i);
+            if (m1) return `(${m1[1].toLowerCase()}) ${m1[2].trim()}`.trim();
+            const m2 = opt.match(/^\(([a-e1-5])\)\s*(.*)$/i);
+            if (m2) return `(${m2[1].toLowerCase()}) ${m2[2].trim()}`.trim();
+            return opt.trim();
+        }
+
+        function extractErrorSpottingOptions(fullText) {
+            const matches = [...fullText.matchAll(/\(([a-e])\)/gi)];
+            if (matches.length < 3 || !fullText.includes('/')) return null;
+
+            const parts = fullText.split(/\s*\/\s*/).map(p => p.trim()).filter(Boolean);
+            const extracted = [];
+            parts.forEach(part => {
+                const m = part.match(/^(.*?)\(([a-e])\)\s*\.?$/i);
+                if (m) {
+                    const label = m[2].toLowerCase();
+                    const segText = m[1].trim() || (label === 'd' || label === 'e' ? 'No Error' : '');
+                    extracted.push(`(${label}) ${segText}`.trim());
+                } else {
+                    const mStart = part.match(/^\(([a-e])\)\s*(.*)$/i);
+                    if (mStart) {
+                        extracted.push(`(${mStart[1].toLowerCase()}) ${mStart[2].trim()}`.trim());
+                    }
+                }
+            });
+            return extracted.length >= 3 ? extracted : null;
+        }
+
+        function resolveAnswer(rawAns, options) {
+            const cleanAns = rawAns.trim();
+            if (!cleanAns) return null;
+            if (!options.length) return cleanAns;
+
+            const exact = options.find(o => o.toLowerCase() === cleanAns.toLowerCase());
+            if (exact) return exact;
+
+            const optNumMatch = cleanAns.match(/^Option\s*\(?(\d+)\)?/i);
+            if (optNumMatch) {
+                const idx = parseInt(optNumMatch[1], 10) - 1;
+                if (options[idx]) return options[idx];
+            }
+
+            const labelMatch = cleanAns.match(/^\(?([a-e1-5])\)?(?:[\s.:)-]|$)/i);
+            if (labelMatch) {
+                const targetPrefix = `(${labelMatch[1].toLowerCase()})`;
+                const byLabel = options.find(o => o.toLowerCase().startsWith(targetPrefix));
+                if (byLabel) return byLabel;
+            }
+
+            const stripPrefix = s => s.replace(/^\([a-e1-5]\)\s*/i, '').trim().toLowerCase();
+            const targetBody = stripPrefix(cleanAns);
+            const byBody = options.find(o => stripPrefix(o) === targetBody);
+            if (byBody) return byBody;
+
+            return cleanAns;
+        }
+
+        function detectQuestionType(q) {
+            if (q.isMatching && q.matchData.h.length) return 'Match List';
+            if (q.passage) return 'Cloze Test';
+            if (q.jumbleItems && q.jumbleItems.length >= 3) return 'Jumble';
+            if (q.isErrorSpotting) return 'Error Spotting';
+            if (q.options.some(o => /\bN\.?I\.?\b|No Improvement/i.test(o))) return 'Improvement';
+            if (q.question.includes('___') || q.body.some(b => b.includes('___'))) return 'Gap Filling';
+            if (!q.question && q.options.length >= 3) return 'Spelling';
+            return 'MCQ';
+        }
+
+        function parseQuestions(rawText) {
             quizData = [];
-            const blocks = text.split(/(?=^Q\d+[:.]|^Match List-I)/m).filter(b => b.trim() !== '');
+            const normalized = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+            const lines = normalized.split('\n');
 
-            blocks.forEach(block => {
-                const lines = block.trim().split('\n');
-                const firstLine = lines.shift().trim();
-                const isMatching = block.toLowerCase().includes('match list-i');
+            const usesQPrefix = lines.some(l => /^\s*(?:Q|Question)\s*\d+\s*[:.)]/i.test(l));
 
-                let qText = firstLine;
-                if (firstLine.match(/^Q\d+[:.]/)) {
-                    qText = firstLine.replace(/^Q\d+[:.]\s*/, '').trim();
+            let activeDirections = '';
+            let activePassage = '';
+            let currentQ = null;
+            let currentSection = 'none';
+
+            function finalizeQuestion() {
+                if (!currentQ) return;
+
+                // Handle Match List-I / List-II tables (GK format)
+                const allBodyLines = [];
+                if (currentQ.question) allBodyLines.push(currentQ.question);
+                allBodyLines.push(...currentQ.body);
+
+                const isMatchBlock = allBodyLines.some(l => /match\s+list-i/i.test(l) || /^list-i\b/i.test(l));
+                if (isMatchBlock) {
+                    currentQ.isMatching = true;
+                    const keptBody = [];
+                    currentQ.body.forEach(l => {
+                        const parts = l.split(/\t+|\s{2,}/).map(s => s.trim()).filter(Boolean);
+                        if (parts.length >= 2) {
+                            if (/^list-i/i.test(l)) {
+                                currentQ.matchData.h = [parts[0], parts.slice(1).join(' ')];
+                            } else if (/^[A-Z][.)]/.test(l)) {
+                                currentQ.matchData.r.push([parts[0], parts.slice(1).join(' ')]);
+                            } else {
+                                keptBody.push(l);
+                            }
+                        } else {
+                            keptBody.push(l);
+                        }
+                    });
+                    currentQ.body = keptBody;
                 }
 
-                let qObj = {
-                    question: qText,
-                    body: [],
-                    options: [],
-                    answer: null,
-                    description: [],
-                    isMatching: isMatching,
-                    matchData: { h: [], r: [] }
-                };
+                // Handle Jumble (1., P., Q., R., S., 6.)
+                if (!currentQ.isMatching) {
+                    const hasPQRS = ['P', 'Q', 'R', 'S'].every(letter =>
+                        allBodyLines.some(l => new RegExp(`^${letter}[.:)]\\s*`).test(l))
+                    );
+                    if (hasPQRS) {
+                        const jumbleItems = [];
+                        const remainingBody = [];
+                        allBodyLines.forEach(l => {
+                            const jm = l.match(/^(1|6|[PQRS])[.:)]\s*(.*)$/);
+                            if (jm) {
+                                jumbleItems.push({ tag: jm[1], text: jm[2].trim(), anchor: jm[1] === '1' || jm[1] === '6' });
+                            } else {
+                                remainingBody.push(l);
+                            }
+                        });
+                        currentQ.question = remainingBody.shift() || 'Rearrange the parts (P, Q, R, S) in proper sequence:';
+                        currentQ.body = remainingBody;
+                        currentQ.jumbleItems = jumbleItems;
+                    }
+                }
 
-                let currentSection = 'body';
+                // Auto-extract Error Spotting options if none provided separately
+                if (currentQ.options.length === 0) {
+                    const combinedText = [currentQ.question, ...currentQ.body].join(' ');
+                    const errOpts = extractErrorSpottingOptions(combinedText);
+                    if (errOpts) {
+                        currentQ.options = errOpts;
+                        currentQ.isErrorSpotting = true;
+                    }
+                }
 
-                lines.forEach(line => {
-                    const tLine = line.trim();
-                    if (!tLine) return;
+                currentQ.answer = resolveAnswer(currentQ.rawAnswer, currentQ.options);
+                currentQ.type = detectQuestionType(currentQ);
 
-                    if (tLine.match(/^\([a-z]\)/)) {
-                        currentSection = 'options';
-                        qObj.options.push(tLine);
-                    } else if (tLine.toLowerCase().startsWith('options:')) {
-                        currentSection = 'options';
-                    } else if (tLine.match(/^(A:|Answer:)/i)) {
-                        currentSection = 'answer';
-                        let ans = tLine.split(':').slice(1).join(':').trim();
-                        const optMatch = ans.match(/^Option\s*(\d+)/i);
-                        const letterMatch = ans.match(/^\(([a-z])\)/i);
-                        if (optMatch && qObj.options.length) {
-                            qObj.answer = qObj.options[parseInt(optMatch[1], 10) - 1] || ans;
-                        } else if (qObj.options.includes(ans)) {
-                            qObj.answer = ans;
-                        } else if (letterMatch && qObj.options.length) {
-                            const prefix = '(' + letterMatch[1].toLowerCase() + ')';
-                            const found = qObj.options.find(o => o.toLowerCase().startsWith(prefix));
-                            qObj.answer = found || ans;
+                if (currentQ.options.length > 0 || currentQ.question) {
+                    quizData.push(currentQ);
+                }
+                currentQ = null;
+            }
+
+            for (let i = 0; i < lines.length; i++) {
+                const tLine = lines[i].trim();
+                if (!tLine) continue;
+
+                // Section Title lines like "SPELLING - 1", "ERROR - 1", "CLOZE TEST - 1"
+                if (/^(?:SPELLING|GAP FILLING|JUMBLE|ERROR|CLOZE TEST|IMPROVEMENT|SYNONYMS|ANTONYMS|IDIOMS|ONE WORD|PHRASAL VERB)[\s\-()A-Z0-9]*$/i.test(tLine) && tLine.length <= 45) {
+                    continue;
+                }
+
+                // Directions line
+                if (/^Directions?\s*[:\-–]+/i.test(tLine)) {
+                    finalizeQuestion();
+                    activeDirections = tLine.replace(/^Directions?\s*[:\-–]+\s*/i, '').trim();
+                    currentSection = 'directions';
+                    continue;
+                }
+
+                // Explicit Passage header (Cloze Test)
+                if (/^Passage\s*\d*\s*[:\-–]?/i.test(tLine)) {
+                    finalizeQuestion();
+                    activePassage = tLine.replace(/^Passage\s*\d*\s*[:\-–]?\s*/i, '').trim();
+                    currentSection = 'passage';
+                    continue;
+                }
+
+                // Match List-I starting a question without Q prefix
+                if (/^Match List-I/i.test(tLine) && (!currentQ || currentQ.options.length > 0)) {
+                    finalizeQuestion();
+                    currentQ = {
+                        num: quizData.length + 1,
+                        question: tLine,
+                        body: [],
+                        options: [],
+                        rawAnswer: '',
+                        answer: null,
+                        solution: [],
+                        directions: activeDirections,
+                        passage: activePassage,
+                        jumbleItems: [],
+                        isErrorSpotting: false,
+                        isMatching: true,
+                        matchData: { h: [], r: [] }
+                    };
+                    currentSection = 'body';
+                    continue;
+                }
+
+                // Question start
+                const qPrefixMatch = tLine.match(/^(?:Q|Question)\s*(\d+)\s*[:.)]?\s*(.*)$/i);
+                const numPrefixMatch = !usesQPrefix && currentSection !== 'passage'
+                    ? tLine.match(/^(\d+)[.)]\s+(.*)$/)
+                    : (!usesQPrefix && currentSection === 'passage' && /^\d+[.)]\s*\([a-e]\)/i.test(tLine)
+                        ? tLine.match(/^(\d+)[.)]\s*(.*)$/)
+                        : null);
+
+                const isJumbleNumber = numPrefixMatch && currentQ && currentQ.options.length === 0 && (numPrefixMatch[1] === '1' || numPrefixMatch[1] === '6');
+
+                if (qPrefixMatch || (numPrefixMatch && !isJumbleNumber)) {
+                    const m = qPrefixMatch || numPrefixMatch;
+                    const qNum = parseInt(m[1], 10);
+                    const restText = (m[2] || '').trim();
+
+                    if (!qPrefixMatch && /\(1\)/.test(restText) && /\(2\)/.test(restText)) {
+                        finalizeQuestion();
+                        activePassage = restText;
+                        currentSection = 'passage';
+                        continue;
+                    }
+
+                    finalizeQuestion();
+                    currentQ = {
+                        num: qNum,
+                        question: '',
+                        body: [],
+                        options: [],
+                        rawAnswer: '',
+                        answer: null,
+                        solution: [],
+                        directions: activeDirections,
+                        passage: activePassage,
+                        jumbleItems: [],
+                        isErrorSpotting: false,
+                        isMatching: false,
+                        matchData: { h: [], r: [] }
+                    };
+                    currentSection = 'body';
+
+                    if (restText) {
+                        if (isOptionLine(restText)) {
+                            currentSection = 'options';
+                            splitInlineOptions(restText).forEach(opt => {
+                                currentQ.options.push(normalizeOptionLabel(opt));
+                            });
                         } else {
-                            qObj.answer = ans;
-                        }
-                    } else if (tLine.toLowerCase().startsWith('description:')) {
-                        currentSection = 'description';
-                        const val = tLine.split(':').slice(1).join(':').trim();
-                        if (val) qObj.description.push(val);
-                    } else {
-                        if (currentSection === 'body') {
-                            if (isMatching) {
-                                const parts = tLine.split(/\t+|\s{2,}/);
-                                if (parts.length >= 2) {
-                                    if (tLine.toLowerCase().startsWith('list-i')) qObj.matchData.h = parts;
-                                    else if (tLine.match(/^[A-Z]\./)) qObj.matchData.r.push([parts[0], parts.slice(1).join(' ')]);
-                                    else qObj.body.push(tLine);
-                                } else qObj.body.push(tLine);
-                            } else qObj.body.push(tLine);
-                        } else if (currentSection === 'description') {
-                            qObj.description.push(tLine);
-                        } else if (currentSection === 'options') {
-                            if (tLine.match(/^\([a-z]\)/)) qObj.options.push(tLine);
+                            currentQ.question = restText;
                         }
                     }
-                });
-                quizData.push(qObj);
-            });
+                    continue;
+                }
+
+                // Answer line
+                const ansMatch = tLine.match(/^(?:A\s*[:\-–]|(?:Ans|Answer)\s*[:.\-–])\s*(.*)$/i);
+                if (ansMatch && currentQ) {
+                    currentSection = 'answer';
+                    currentQ.rawAnswer = ansMatch[1].trim();
+                    continue;
+                }
+
+                // Solution / Explanation / Description line
+                const solMatch = tLine.match(/^(?:Solution|Sol|Explanation|Exp|Description|Desc|Rule|Note)\s*[:.\-–]\s*(.*)$/i);
+                if (solMatch && currentQ) {
+                    currentSection = 'solution';
+                    if (solMatch[1].trim()) currentQ.solution.push(solMatch[1].trim());
+                    continue;
+                }
+
+                // "Options:" label
+                if (/^Options\s*:$/i.test(tLine) && currentQ) {
+                    currentSection = 'options';
+                    continue;
+                }
+
+                // Option lines
+                if (currentQ && isOptionLine(tLine) && currentSection !== 'solution') {
+                    currentSection = 'options';
+                    splitInlineOptions(tLine).forEach(opt => {
+                        currentQ.options.push(normalizeOptionLabel(opt));
+                    });
+                    continue;
+                }
+
+                // Continuation lines
+                if (currentSection === 'directions') {
+                    activeDirections = (activeDirections ? activeDirections + ' ' : '') + tLine;
+                } else if (currentSection === 'passage') {
+                    activePassage = (activePassage ? activePassage + '\n' : '') + tLine;
+                } else if (currentQ) {
+                    if (currentSection === 'solution') {
+                        currentQ.solution.push(tLine);
+                    } else if (currentSection === 'body') {
+                        if (!currentQ.question) currentQ.question = tLine;
+                        else currentQ.body.push(tLine);
+                    } else if (currentSection === 'answer') {
+                        currentSection = 'solution';
+                        currentQ.solution.push(tLine);
+                    }
+                }
+            }
+
+            finalizeQuestion();
         }
 
+        // === QUIZ EXECUTION ===
         function initializeQuiz() {
             currentQIndex = 0;
             userAnswers = new Array(quizData.length).fill(null);
@@ -1195,6 +1766,7 @@
             quizInterface.classList.remove('hidden');
             submitBtn.classList.add('hidden');
             restartFooterBtn.classList.add('hidden');
+            headerSubmitBtn.classList.remove('hidden');
             nextBtn.classList.remove('hidden');
             markReviewBtn.classList.remove('hidden');
             timerDisplay.style.color = '';
@@ -1202,7 +1774,7 @@
             renderPalette();
             loadQuestion(0);
 
-            const min = parseInt(document.getElementById('minutes').value, 10) || 15;
+            const min = Math.max(1, parseInt(document.getElementById('minutes').value, 10) || 15);
             startTimer(min * 60);
         }
 
@@ -1215,15 +1787,58 @@
             }
             updatePaletteStyles();
 
-            let html = `<div class="q-header">Question ${index + 1} of ${quizData.length}</div>`;
-            html += `<div class="q-text"><strong>${escapeHtml(q.question)}</strong><br>${q.body.map(escapeHtml).join('<br>')}</div>`;
+            let html = `
+                <div class="q-header-row">
+                    <div class="q-header">Question ${index + 1} of ${quizData.length}</div>
+                    <span class="q-type-badge">${escapeHtml(q.type)}</span>
+                </div>
+            `;
+
+            if (q.directions) {
+                html += `<div class="directions-box"><strong>Directions:</strong> ${escapeHtml(q.directions)}</div>`;
+            }
+
+            if (q.passage) {
+                html += `
+                    <div class="passage-box">
+                        <div class="passage-title">Cloze Passage — Blank (${q.num || index + 1})</div>
+                        <div>${formatPassageText(q.passage, q.num || index + 1)}</div>
+                    </div>
+                `;
+            }
+
+            const promptText = q.question || (q.type === 'Cloze Test'
+                ? `Choose the best word for blank (${q.num || index + 1}):`
+                : (q.type === 'Spelling' ? 'Choose the correctly spelt word:' : ''));
+
+            if (promptText || q.body.length) {
+                html += `<div class="q-text">`;
+                if (promptText) html += `<strong>${formatRichText(promptText)}</strong>`;
+                if (q.body.length) {
+                    html += (promptText ? '<br>' : '') + q.body.map(formatRichText).join('<br>');
+                }
+                html += `</div>`;
+            }
 
             if (q.isMatching && q.matchData.h.length) {
-                html += `<table><thead><tr><th>${escapeHtml(q.matchData.h[0])}</th><th>${escapeHtml(q.matchData.h[1])}</th></tr></thead><tbody>`;
+                html += `<table class="match-table"><thead><tr><th>${escapeHtml(q.matchData.h[0])}</th><th>${escapeHtml(q.matchData.h[1])}</th></tr></thead><tbody>`;
                 q.matchData.r.forEach(row => {
                     html += `<tr><td>${escapeHtml(row[0])}</td><td>${escapeHtml(row[1])}</td></tr>`;
                 });
-                html += `</tbody></table><br>`;
+                html += `</tbody></table>`;
+            }
+
+            if (q.jumbleItems && q.jumbleItems.length) {
+                html += `<div class="jumble-list">`;
+                q.jumbleItems.forEach(item => {
+                    html += `
+                        <div class="jumble-row">
+                            <span class="jumble-tag ${item.anchor ? 'anchor' : ''}">${escapeHtml(item.tag)}</span>
+                            <span>${formatRichText(item.text)}</span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
             }
 
             html += `<div class="options-grid">`;
@@ -1234,40 +1849,52 @@
 
                 let extraStyle = '';
                 if (isReviewMode) {
-                    if (opt === q.answer) extraStyle = 'border-color: var(--success); background: rgba(16, 185, 129, 0.1);';
-                    else if (userAnswers[index] === opt) extraStyle = 'border-color: var(--danger); background: rgba(239, 68, 68, 0.1);';
+                    if (opt === q.answer) {
+                        extraStyle = 'border-color: var(--success); background: rgba(16, 185, 129, 0.12);';
+                    } else if (userAnswers[index] === opt) {
+                        extraStyle = 'border-color: var(--danger); background: rgba(239, 68, 68, 0.12);';
+                    }
                 }
 
                 html += `
-                <label class="option-label ${isSelectedClass}" style="${extraStyle}">
-                    <input type="radio" name="qopt" data-opt-idx="${optIdx}" ${isChecked} ${isDisabled}>
-                    <span>${escapeHtml(opt)}</span>
-                </label>`;
+                    <label class="option-label ${isSelectedClass}" style="${extraStyle}">
+                        <input type="radio" name="qopt" data-opt-idx="${optIdx}" ${isChecked} ${isDisabled}>
+                        <span>${formatRichText(opt)}</span>
+                    </label>
+                `;
             });
             html += `</div>`;
 
             if (isReviewMode) {
-                const correct = userAnswers[index] === q.answer;
-                const msg = correct ? '✅ Correct (+1)' : (userAnswers[index] ? `❌ Wrong (-0.25). Correct: ${q.answer}` : `⚪ Skipped. Correct: ${q.answer}`);
-                const color = correct ? 'var(--success)' : 'var(--danger)';
-                html += `<div style="margin-top:20px; font-weight:bold; padding:10px; background:var(--card-bg); border:1px solid var(--border); border-left: 5px solid ${color}; border-radius:4px; color:var(--text-dark)">${escapeHtml(msg)}</div>`;
+                const useNeg = document.getElementById('negative-marking').checked;
+                const correct = q.answer && userAnswers[index] === q.answer;
+                const ansDisplay = q.answer || 'Not provided in file';
+                const msg = correct
+                    ? '✅ Correct (+1)'
+                    : (userAnswers[index]
+                        ? `❌ Wrong (${useNeg ? '-0.25' : '0'}). Correct Answer: ${ansDisplay}`
+                        : `⚪ Skipped. Correct Answer: ${ansDisplay}`);
+                const color = correct ? 'var(--success)' : (userAnswers[index] ? 'var(--danger)' : 'var(--warning)');
 
-                if (q.description && q.description.length > 0) {
+                html += `<div class="review-verdict" style="border-left-color:${color};">${escapeHtml(msg)}</div>`;
+
+                if (q.solution && q.solution.length > 0) {
                     html += `
-                    <div style="margin-top:15px; padding:15px; background:var(--primary-light); border-radius:8px; border:1px solid var(--primary); color:var(--text-dark);">
-                        <div style="font-weight:700; margin-bottom:8px; color:var(--primary); text-transform:uppercase; font-size:0.85rem;">Explanation:</div>
-                        <div style="line-height:1.6; font-size:0.95rem;">${q.description.map(escapeHtml).join('<br>')}</div>
-                    </div>`;
+                        <div class="solution-box">
+                            <div class="solution-title">Solution / Explanation</div>
+                            <div class="solution-body">${q.solution.map(formatRichText).join('<br>')}</div>
+                        </div>
+                    `;
                 }
             }
 
             questionContent.innerHTML = html;
+            questionContent.scrollTop = 0;
 
             questionContent.querySelectorAll('input[name="qopt"]').forEach(input => {
                 input.addEventListener('change', (e) => {
                     const optIdx = parseInt(e.target.dataset.optIdx, 10);
-                    const val = q.options[optIdx];
-                    userAnswers[currentQIndex] = val;
+                    userAnswers[currentQIndex] = q.options[optIdx];
                     if (questionStatus[currentQIndex] !== 'review') {
                         questionStatus[currentQIndex] = 'answered';
                     }
@@ -1289,6 +1916,7 @@
             if (isReviewMode) {
                 markReviewBtn.classList.add('hidden');
                 submitBtn.classList.add('hidden');
+                headerSubmitBtn.classList.add('hidden');
                 restartFooterBtn.classList.remove('hidden');
             } else {
                 restartFooterBtn.classList.add('hidden');
@@ -1299,16 +1927,19 @@
             paletteGrid.innerHTML = '';
             quizData.forEach((_, i) => {
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = 'p-btn';
                 btn.textContent = i + 1;
-                btn.addEventListener('click', () => loadQuestion(i));
                 btn.id = `p-btn-${i}`;
+                btn.addEventListener('click', () => loadQuestion(i));
                 paletteGrid.appendChild(btn);
             });
         }
 
         function updatePaletteStyles() {
+            let answeredCount = 0;
             quizData.forEach((_, i) => {
+                if (userAnswers[i]) answeredCount++;
                 const btn = document.getElementById(`p-btn-${i}`);
                 if (!btn) return;
                 btn.className = 'p-btn';
@@ -1329,6 +1960,7 @@
                     btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
                 }
             });
+            paletteSummaryEl.textContent = `${answeredCount} / ${quizData.length} answered`;
         }
 
         nextBtn.addEventListener('click', () => {
@@ -1361,12 +1993,19 @@
             const m = Math.floor(sec / 60).toString().padStart(2, '0');
             const s = (sec % 60).toString().padStart(2, '0');
             timerDisplay.textContent = `${m}:${s}`;
-            if (sec < 60) timerDisplay.style.color = 'red';
+            if (sec < 60) timerDisplay.style.color = '#ef4444';
         }
 
-        submitBtn.addEventListener('click', () => {
+        function openSubmitModal() {
+            const answered = userAnswers.filter(Boolean).length;
+            const skipped = quizData.length - answered;
+            document.getElementById('confirm-summary').textContent =
+                `You have answered ${answered} of ${quizData.length} questions (${skipped} unanswered). Submit now?`;
             document.getElementById('confirm-modal').classList.remove('hidden');
-        });
+        }
+
+        submitBtn.addEventListener('click', openSubmitModal);
+        headerSubmitBtn.addEventListener('click', openSubmitModal);
         document.getElementById('cancel-submit-btn').addEventListener('click', () => {
             document.getElementById('confirm-modal').classList.add('hidden');
         });
@@ -1379,35 +2018,54 @@
             clearInterval(timerInterval);
             quizInterface.classList.add('hidden');
             resultScreen.classList.remove('hidden');
+
+            const useNeg = document.getElementById('negative-marking').checked;
             let score = 0, correctCount = 0, wrongCount = 0, skippedCount = 0;
+
             quizData.forEach((q, i) => {
                 if (userAnswers[i]) {
-                    if (userAnswers[i] === q.answer) { score += 1; correctCount++; }
-                    else { score -= 0.25; wrongCount++; }
-                } else { skippedCount++; }
+                    if (userAnswers[i] === q.answer) {
+                        score += 1;
+                        correctCount++;
+                    } else {
+                        if (useNeg) score -= 0.25;
+                        wrongCount++;
+                    }
+                } else {
+                    skippedCount++;
+                }
             });
+
+            const pct = quizData.length ? Math.round((correctCount / quizData.length) * 100) : 0;
             document.getElementById('final-score').textContent = score.toFixed(2);
+            document.getElementById('final-percent-label').textContent = `${pct}% Accuracy`;
             document.getElementById('res-correct').textContent = correctCount;
             document.getElementById('res-wrong').textContent = wrongCount;
+            document.getElementById('res-wrong-lbl').textContent = useNeg ? 'Wrong (-0.25)' : 'Wrong (0)';
             document.getElementById('res-skipped').textContent = skippedCount;
-            document.getElementById('result-msg').textContent = isTimeUp ? "Time's up!" : 'Test Submitted!';
+            document.getElementById('result-msg').textContent = isTimeUp ? "Time's Up!" : 'Test Submitted!';
 
             const ctx = document.getElementById('resultChart').getContext('2d');
             if (myChart) myChart.destroy();
             myChart = new Chart(ctx, {
-                type: 'pie',
+                type: 'doughnut',
                 data: {
                     labels: ['Correct', 'Wrong', 'Skipped'],
                     datasets: [{
                         data: [correctCount, wrongCount, skippedCount],
-                        backgroundColor: ['#10b981', '#ef4444', '#d1d5db'],
+                        backgroundColor: ['#10b981', '#ef4444', '#9ca3af'],
                         borderWidth: 1
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom', labels: { color: isDarkMode ? '#9ca3af' : '#666' } } }
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: isDarkMode ? '#d1d5db' : '#4b5563' }
+                        }
+                    }
                 }
             });
         }
@@ -1424,14 +2082,18 @@
             quizInterface.classList.add('hidden');
             resultScreen.classList.add('hidden');
             startScreen.classList.remove('hidden');
+            if (activeCategory) {
+                homeChooser.classList.add('hidden');
+                folderBrowser.classList.remove('hidden');
+            } else {
+                showHomeChooser();
+            }
         }
 
         document.getElementById('back-home-btn').addEventListener('click', backToFolders);
         restartBtn.addEventListener('click', backToFolders);
+        reattemptResultBtn.addEventListener('click', initializeQuiz);
         restartFooterBtn.addEventListener('click', initializeQuiz);
-
-        // Initialize on load
-        fetchFolders();
     </script>
 </body>
 </html>
